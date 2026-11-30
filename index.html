@@ -67,7 +67,7 @@
   }
 
   /* Hero */
-  .hero{background:linear-gradient(180deg,rgba(27,43,54,.62) 0%,rgba(27,43,54,.38) 45%,rgba(27,43,54,.72) 100%),url("images/hero/hero-photo.jpg") center 50%/cover no-repeat,url("images/hero/hero.jpg") center 60%/cover no-repeat,var(--ocean);color:#fff;padding:120px 0 100px;position:relative;overflow:hidden}
+  .hero{background:linear-gradient(180deg,rgba(27,43,54,.62) 0%,rgba(27,43,54,.38) 45%,rgba(27,43,54,.72) 100%),url("images/hero/hero.jpg") center 60%/cover no-repeat,var(--ocean);color:#fff;padding:120px 0 100px;position:relative;overflow:hidden}
   .hero::before{content:none}
   .hero .wrap{position:relative}
   .hero h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.25;margin:10px 0 18px;max-width:620px}
@@ -189,7 +189,7 @@
   .gift b{color:var(--accent-dark)}
   .gift span{color:var(--ocean);font-weight:700;font-size:1.05rem}
   .hero h1,.hero p,.hero-stats{text-shadow:0 2px 12px rgba(10,25,35,.35)}
-  @media(max-width:600px){.hero{padding:96px 0 72px;background-position:center,center 50%,58% 60%}}
+  @media(max-width:600px){.hero{padding:96px 0 72px;background-position:center,58% 60%}}
   img.photo{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);display:block}
   /* 水攝作品：直式 4:5；手機改成左右滑動 */
   .works{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
@@ -489,7 +489,7 @@
         <p class="lead">沒有固定開課時間，課程、體驗、導潛都可以依你的行程預約，一個人也能報名。</p>
       </div>
       <ul class="booking-list">
-        <li><b>先用 LINE 告訴我</b>想參加的方案、日期和人數</li>
+        <li><b>先用 LINE 告訴我</b>想參加的方案、日期和人數；訂金、匯款和行前須知都會在 LINE 上一次說明</li>
         <li><b>建議提早預約</b>：假日和暑假比較熱門；提早兩週報名還能享早鳥優惠</li>
         <li><b>依海況安排</b>：遇到天候或海況不佳，會協助改期</li>
       </ul>
@@ -539,7 +539,7 @@
         <h4>報名前請先確認健康狀況</h4>
         <p>是否有家族遺傳疾病、心臟病、高血壓、氣喘，或曾經重大開刀？如有以上情況，請在報名前先告知我們。</p>
       </div>
-      <p class="meta" style="margin-top:14px">訂金 NT$4,000 或一次付清 NT$15,000；尾款請於上課前付清。<a href="#process" style="text-decoration:underline">匯款資訊</a></p>
+      <p class="meta" style="margin-top:14px">訂金 NT$4,000 或一次付清 NT$15,000；尾款請於上課前付清，匯款資訊請見 LINE。</p>
     </div>
 
     <div class="grid g2">
@@ -656,9 +656,9 @@
       <img src="images/photo/work-4.jpg" alt="Enjoy Waves 水下攝影作品 4" loading="lazy" width="1080" height="1350">
       <img src="images/photo/work-5.jpg" alt="Enjoy Waves 水下攝影作品 5" loading="lazy" width="1080" height="1350">
       <img src="images/photo/work-6.jpg" alt="Enjoy Waves 水下攝影作品 6" loading="lazy" width="1080" height="1350">
-      <div class="work work-ph todo">work-7.jpg</div>
-      <div class="work work-ph todo">work-8.jpg</div>
-      <div class="work work-ph todo">work-9.jpg</div>
+      <img src="images/photo/work-7.jpg" alt="Enjoy Waves 水下攝影作品：雙手舉高浮出水面的自由潛水員" loading="lazy" width="1080" height="1350">
+      <img src="images/photo/work-8.jpg" alt="Enjoy Waves 水下攝影作品：自由潛水員與海龜同游" loading="lazy" width="1080" height="1350">
+      <img src="images/photo/work-9.jpg" alt="Enjoy Waves 水下攝影作品：兩位潛水員沿著潛水繩下潛" loading="lazy" width="1080" height="1350">
     </div>
     <div class="works-dots" aria-hidden="true"></div>
     <p style="margin-top:18px"><a href="https://www.instagram.com/enjoy__waves/" target="_blank" rel="noopener" class="btn btn-ghost">在 Instagram 看更多作品 @enjoy__waves</a></p>
@@ -748,7 +748,7 @@
     </div>
   </div>
   <div class="wrap split coach-alt">
-    <div class="photo photo-ph todo">Grace 照片</div>
+    <img class="photo" src="images/coach/grace.jpg" alt="Grace 在水下拿著呼拉圈拍照" loading="lazy">
     <div>
       <h3 class="coach-name">Grace</h3>
       <div class="roles"><span>助教</span><span>活動企劃</span><span>學員服務</span><span>水下模特兒</span></div>
@@ -757,41 +757,8 @@
   </div>
 </section>
 
-<!-- ========== 13. 報名流程 ========== -->
-<section id="process">
-  <div class="wrap">
-    <div class="eyebrow">How to Join</div>
-    <h2>報名流程</h2>
-    <div class="steps">
-      <div class="step"><h3>LINE 預約</h3><p class="meta">告訴我日期、人數與方案</p></div>
-      <div class="step"><h3>健康確認</h3><p class="meta">告知病史與身體狀況</p></div>
-      <div class="step"><h3>匯訂金</h3><p class="meta">完成後保留預約</p></div>
-      <div class="step"><h3>付清尾款</h3><p class="meta">上課前付清即可</p></div>
-    </div>
-    <div class="grid g2" style="margin-top:28px">
-      <div class="bank">
-        <h4>匯款帳號</h4>
-        <p>台新銀行（812）</p>
-        <p class="acct">28881003772529</p>
-        <button type="button" class="btn btn-outline" onclick="copyAcct(this)">複製帳號</button>
-      </div>
-      <div class="table-scroll">
-        <table style="margin-top:0">
-          <thead><tr><th>方案</th><th>訂金</th></tr></thead>
-          <tbody>
-            <tr><td>AIDA 2 全包</td><td>NT$4,000（或一次付清 NT$15,000）</td></tr>
-            <tr><td>自由潛水體驗</td><td>NT$1,000／人</td></tr>
-            <tr><td>小琉球導潛</td><td>NT$400／人</td></tr>
-            <tr><td>水下攝影</td><td>NT$1,500／人</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ========== 14. 常見問題 ========== -->
-<section id="faq" style="padding-top:0">
+<section id="faq">
   <div class="wrap">
     <div class="eyebrow">FAQ</div>
     <h2>常見問題</h2>
@@ -849,10 +816,6 @@
 </footer>
 
 <a href="https://line.me/R/ti/p/@598btgtq" target="_blank" rel="noopener" class="float-line">LINE 諮詢</a>
-<script>
-function copyAcct(b){var t='28881003772529';
-  try{navigator.clipboard.writeText(t).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製帳號'},1500)},function(){b.textContent=t})}catch(e){b.textContent=t}}
-</script>
 <script>
 (function(){
   var box=document.querySelector('.works'),dots=document.querySelector('.works-dots');
