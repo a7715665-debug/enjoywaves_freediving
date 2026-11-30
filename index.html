@@ -30,6 +30,8 @@
   body{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--sand);line-height:1.7}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
+  picture{display:contents}
+  picture>source{display:none}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   section{padding:80px 0}
   .eyebrow{color:var(--tide);font-weight:700;letter-spacing:.15em;font-size:.8rem;text-transform:uppercase}
@@ -193,7 +195,7 @@
   img.photo{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);display:block}
   /* 水攝作品：直式 4:5；手機改成左右滑動 */
   .works{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
-  @media(min-width:701px){.works>:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}}
+  @media(min-width:701px){.works>:first-child img,.works>img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}}
   .work-ph{background:#ffffff12;display:flex;align-items:center;justify-content:center;color:#C5D6E0;font-size:.85rem}
   .perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .perks span{padding:6px 14px;border-radius:999px;background:#D9C4A51f;border:1px solid #D9C4A566;color:#F1E6D6;font-size:.9rem;font-weight:700}
@@ -206,7 +208,7 @@
   .works .work,.works img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:var(--radius);display:block}
   @media(max-width:700px){
     .works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-right:-20px;padding-right:20px;-webkit-overflow-scrolling:touch}
-    .works .work,.works img{flex:0 0 78%;scroll-snap-align:start}
+    .works .work,.works img{flex:0 0 78%;min-width:0;scroll-snap-align:start}
   }
   /* 手機滑動提示圓點 */
   .works-dots{display:none}
@@ -219,7 +221,7 @@
   .roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .roles span{font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid #D9C4A5;color:#D9C4A5}
   .coach-alt{margin-top:56px}
-  @media(min-width:801px){.coach-alt>.photo{order:2}}
+  @media(min-width:801px){.coach-alt>div{order:-1}}
   .photo-ph{aspect-ratio:4/3;border-radius:var(--radius);background:#ffffff12;display:flex;align-items:center;justify-content:center;color:#C5D6E0}
   /* 新手從這裡開始 */
   .start-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
@@ -323,10 +325,10 @@
     <div class="eyebrow">Explore</div>
     <h2>你想在小琉球做什麼？</h2>
     <div class="tiles">
-      <a class="tile" href="#courses"><img src="images/experience/aida-tile-2-2.jpg" alt="AIDA 課程學員在浮台旁合照" loading="lazy"><span class="tile-txt"><b>AIDA 課程</b><small>AIDA 1・2・3 國際認證</small></span></a>
-      <a class="tile" href="#photo"><img src="images/photo/work-2.jpg" alt="水下攝影作品：光影中的自由潛水員" loading="lazy"><span class="tile-txt"><b>水下攝影</b><small>教練掌鏡，留下海裡的你</small></span></a>
-      <a class="tile" href="#guide"><img src="images/guide/guide-tile.jpg" alt="小琉球導潛：與海龜一起潛水" loading="lazy"><span class="tile-txt"><b>小琉球導潛</b><small>跟著在地教練找海龜</small></span></a>
-      <a class="tile" href="#hostel"><img src="images/hostel/seaview.jpg" alt="民宿海景房" loading="lazy"><span class="tile-txt"><b>住宿・背包房</b><small>潛水、住宿一次搞定</small></span></a>
+      <a class="tile" href="#courses"><picture><source media="(max-width:800px)" srcset="images/experience/aida-tile-2-2-sm.jpg"><img decoding="async" src="images/experience/aida-tile-2-2.jpg" alt="AIDA 課程學員在浮台旁合照" loading="lazy"></picture><span class="tile-txt"><b>AIDA 課程</b><small>AIDA 1・2・3 國際認證</small></span></a>
+      <a class="tile" href="#photo"><picture><source media="(max-width:800px)" srcset="images/photo/work-2-sm.jpg"><img decoding="async" src="images/photo/work-2.jpg" alt="水下攝影作品：光影中的自由潛水員" loading="lazy"></picture><span class="tile-txt"><b>水下攝影</b><small>教練掌鏡，留下海裡的你</small></span></a>
+      <a class="tile" href="#guide"><picture><source media="(max-width:800px)" srcset="images/guide/guide-tile-sm.jpg"><img decoding="async" src="images/guide/guide-tile.jpg" alt="小琉球導潛：與海龜一起潛水" loading="lazy"></picture><span class="tile-txt"><b>小琉球導潛</b><small>跟著在地教練找海龜</small></span></a>
+      <a class="tile" href="#hostel"><picture><source media="(max-width:800px)" srcset="images/hostel/seaview-sm.jpg"><img decoding="async" src="images/hostel/seaview.jpg" alt="民宿海景房" loading="lazy"></picture><span class="tile-txt"><b>住宿・背包房</b><small>潛水、住宿一次搞定</small></span></a>
     </div>
   </div>
 </section>
@@ -506,7 +508,7 @@
     <p class="lead">AIDA 2 是自由潛水的基礎課程，屬於休閒性質，分成教室理論、平靜水域、開放水域三個部分。</p>
 
     <div class="feature">
-      <img class="cimg cimg-wide" src="images/experience/training.jpg" alt="AIDA 2 學員在浮台旁準備下潛" loading="lazy">
+      <picture><source media="(max-width:800px)" srcset="images/experience/training-sm.jpg"><img decoding="async" class="cimg cimg-wide" src="images/experience/training.jpg" alt="AIDA 2 學員在浮台旁準備下潛" loading="lazy"></picture>
       <div class="feature-head">
         <div>
           <span class="tag">通通全包優惠</span>
@@ -544,7 +546,7 @@
 
     <div class="grid g2">
       <div class="card course">
-        <img class="cimg" src="images/experience/experience.jpg" alt="AIDA 1：在白沙海底放鬆潛水" loading="lazy">
+        <picture><source media="(max-width:800px)" srcset="images/experience/experience-sm.jpg"><img decoding="async" class="cimg" src="images/experience/experience.jpg" alt="AIDA 1：在白沙海底放鬆潛水" loading="lazy"></picture>
         <div class="level">AIDA 1</div>
         <h3>入門自由潛水員</h3>
         <ul class="list">
@@ -559,7 +561,7 @@
         <div class="price">NT$ 7,500</div>
       </div>
       <div class="card course">
-        <img class="cimg" src="images/photo/work-3.jpg" alt="AIDA 3：在深藍礁壁間下潛" loading="lazy">
+        <picture><source media="(max-width:800px)" srcset="images/photo/work-3-sm.jpg"><img decoding="async" class="cimg" src="images/photo/work-3.jpg" alt="AIDA 3：在深藍礁壁間下潛" loading="lazy"></picture>
         <div class="level">AIDA 3</div>
         <h3>進階自由潛水員</h3>
         <ul class="list">
@@ -584,7 +586,7 @@
     <h2>自由潛水體驗・訓練</h2>
     <div class="grid g2">
       <div class="card">
-        <img class="photo" src="images/experience/experience.jpg" alt="小琉球自由潛水體驗：學員在白沙海底下潛" loading="lazy" width="1200" height="900">
+        <picture><source media="(max-width:800px)" srcset="images/experience/experience-sm.jpg"><img decoding="async" class="photo" src="images/experience/experience.jpg" alt="小琉球自由潛水體驗：學員在白沙海底下潛" loading="lazy" width="1200" height="900"></picture>
         <span class="tag">零經驗可參加</span>
         <h3>自由潛水體驗</h3>
         <ul class="list">
@@ -597,7 +599,7 @@
         <p class="meta">訂金 NT$1,000／人</p>
       </div>
       <div class="card">
-        <img class="photo" src="images/experience/training.jpg" alt="自由潛水訓練潛：學員在浮台旁準備下潛" loading="lazy" width="1200" height="900">
+        <picture><source media="(max-width:800px)" srcset="images/experience/training-sm.jpg"><img decoding="async" class="photo" src="images/experience/training.jpg" alt="自由潛水訓練潛：學員在浮台旁準備下潛" loading="lazy" width="1200" height="900"></picture>
         <span class="tag">有上過自潛課程</span>
         <h3>訓練潛</h3>
         <ul class="list">
@@ -616,7 +618,7 @@
 <!-- ========== 7. 小琉球導潛 ========== -->
 <section id="guide" style="padding-top:0">
   <div class="wrap split">
-    <img class="photo" src="images/guide/guide.jpg" alt="小琉球導潛：與海龜一起在珊瑚礁上方自由潛水" loading="lazy" width="1200" height="900">
+    <picture><source media="(max-width:800px)" srcset="images/guide/guide-sm.jpg"><img decoding="async" class="photo" src="images/guide/guide.jpg" alt="小琉球導潛：與海龜一起在珊瑚礁上方自由潛水" loading="lazy" width="1200" height="900"></picture>
     <div>
       <div class="eyebrow">Fun Dive</div>
       <h2>小琉球導潛</h2>
@@ -650,15 +652,15 @@
     <p class="lead">用水下單眼相機幫你在小琉球的海裡留下美照。沒拍過水下照也沒關係，我會一步步指導動作。</p>
     <div class="perks"><span>教練親自掌鏡，安全又安心</span><span>現場指導姿勢，沒拍過也 OK</span><span>一潛約 2 小時・5 張精修</span></div>
     <div class="works">
-      <img src="images/photo/work-1.jpg" alt="Enjoy Waves 水下攝影作品 1" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-2.jpg" alt="Enjoy Waves 水下攝影作品 2" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-3.jpg" alt="Enjoy Waves 水下攝影作品 3" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-4.jpg" alt="Enjoy Waves 水下攝影作品 4" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-5.jpg" alt="Enjoy Waves 水下攝影作品 5" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-6.jpg" alt="Enjoy Waves 水下攝影作品 6" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-7.jpg" alt="Enjoy Waves 水下攝影作品：雙手舉高浮出水面的自由潛水員" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-8.jpg" alt="Enjoy Waves 水下攝影作品：在礁石峽谷間行走的自由潛水員" loading="lazy" width="1080" height="1350">
-      <img src="images/photo/work-9.jpg" alt="Enjoy Waves 水下攝影作品：被魚群環繞的自由潛水員" loading="lazy" width="1080" height="1350">
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-1-sm.jpg"><img decoding="async" src="images/photo/work-1.jpg" alt="Enjoy Waves 水下攝影作品 1" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-2-sm.jpg"><img decoding="async" src="images/photo/work-2.jpg" alt="Enjoy Waves 水下攝影作品 2" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-3-sm.jpg"><img decoding="async" src="images/photo/work-3.jpg" alt="Enjoy Waves 水下攝影作品 3" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-4-sm.jpg"><img decoding="async" src="images/photo/work-4.jpg" alt="Enjoy Waves 水下攝影作品 4" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-5-sm.jpg"><img decoding="async" src="images/photo/work-5.jpg" alt="Enjoy Waves 水下攝影作品 5" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-6-sm.jpg"><img decoding="async" src="images/photo/work-6.jpg" alt="Enjoy Waves 水下攝影作品 6" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-7-sm.jpg"><img decoding="async" src="images/photo/work-7.jpg" alt="Enjoy Waves 水下攝影作品：雙手舉高浮出水面的自由潛水員" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-8-sm.jpg"><img decoding="async" src="images/photo/work-8.jpg" alt="Enjoy Waves 水下攝影作品：在礁石峽谷間行走的自由潛水員" loading="lazy" width="1080" height="1350"></picture>
+      <picture><source media="(max-width:800px)" srcset="images/photo/work-9-sm.jpg"><img decoding="async" src="images/photo/work-9.jpg" alt="Enjoy Waves 水下攝影作品：被魚群環繞的自由潛水員" loading="lazy" width="1080" height="1350"></picture>
     </div>
     <div class="works-dots" aria-hidden="true"></div>
     <p style="margin-top:18px"><a href="https://www.instagram.com/enjoy__waves/" target="_blank" rel="noopener" class="btn btn-ghost">在 Instagram 看更多作品 @enjoy__waves</a></p>
@@ -720,9 +722,9 @@
     <h2>潛水人背包房</h2>
     <p class="lead">AIDA 2 全包方案含住宿，通常安排背包房；多人一起上課可以升級四人房。</p>
     <div class="grid g3">
-      <div class="card"><img class="photo" src="images/hostel/dorm.jpg" alt="背包房：上下舖床位" loading="lazy"><span class="tag">6 床</span><h3>背包房</h3><p class="meta">一人一床，適合獨旅或來上課的學員</p><div class="price">NT$ 800 / 床・晚</div></div>
-      <div class="card"><img class="photo" src="images/hostel/seaview.jpg" alt="海景四人房：落地窗外的海景陽台" loading="lazy"><span class="tag">海景</span><h3>海景四人房</h3><p class="meta">看得到海的四人房，適合朋友結伴</p><div class="price">NT$ 3,200 / 間・晚</div></div>
-      <div class="card"><img class="photo" src="images/hostel/classic.jpg" alt="典雅四人房：兩張雙人床" loading="lazy"><span class="tag">四人</span><h3>典雅四人房</h3><p class="meta">舒適的四人房，多人上課可升級</p><div class="price">NT$ 2,800 / 間・晚</div></div>
+      <div class="card"><picture><source media="(max-width:800px)" srcset="images/hostel/dorm-sm.jpg"><img decoding="async" class="photo" src="images/hostel/dorm.jpg" alt="背包房：上下舖床位" loading="lazy"></picture><span class="tag">6 床</span><h3>背包房</h3><p class="meta">一人一床，適合獨旅或來上課的學員</p><div class="price">NT$ 800 / 床・晚</div></div>
+      <div class="card"><picture><source media="(max-width:800px)" srcset="images/hostel/seaview-sm.jpg"><img decoding="async" class="photo" src="images/hostel/seaview.jpg" alt="海景四人房：落地窗外的海景陽台" loading="lazy"></picture><span class="tag">海景</span><h3>海景四人房</h3><p class="meta">看得到海的四人房，適合朋友結伴</p><div class="price">NT$ 3,200 / 間・晚</div></div>
+      <div class="card"><picture><source media="(max-width:800px)" srcset="images/hostel/classic-sm.jpg"><img decoding="async" class="photo" src="images/hostel/classic.jpg" alt="典雅四人房：兩張雙人床" loading="lazy"></picture><span class="tag">四人</span><h3>典雅四人房</h3><p class="meta">舒適的四人房，多人上課可升級</p><div class="price">NT$ 2,800 / 間・晚</div></div>
     </div>
     <div class="notes" style="margin-top:28px">
       <h4>住宿注意事項</h4>
@@ -738,7 +740,7 @@
 <!-- ========== 11. 關於教練 ========== -->
 <section id="coaches" class="band">
   <div class="wrap split">
-    <img class="photo" src="images/coach/coach.jpg" alt="熱狗教練在小琉球海面自拍" loading="lazy">
+    <picture><source media="(max-width:800px)" srcset="images/coach/coach-sm.jpg"><img decoding="async" class="photo" src="images/coach/coach.jpg" alt="熱狗教練在小琉球海面自拍" loading="lazy"></picture>
     <div>
       <div class="eyebrow">Your Instructor</div>
       <h2>關於教練</h2>
@@ -748,7 +750,7 @@
     </div>
   </div>
   <div class="wrap split coach-alt">
-    <img class="photo" src="images/coach/grace.jpg" alt="Grace 在水下拿著呼拉圈拍照" loading="lazy">
+    <picture><source media="(max-width:800px)" srcset="images/coach/grace-sm.jpg"><img decoding="async" class="photo" src="images/coach/grace.jpg" alt="Grace 在水下拿著呼拉圈拍照" loading="lazy"></picture>
     <div>
       <h3 class="coach-name">Grace</h3>
       <div class="roles"><span>助教</span><span>活動企劃</span><span>學員服務</span><span>水下模特兒</span></div>
@@ -820,7 +822,7 @@
 (function(){
   var box=document.querySelector('.works'),dots=document.querySelector('.works-dots');
   if(!box||!dots)return;
-  var items=box.children,btns=[];
+  var items=box.querySelectorAll('img,.work'),btns=[];
   for(var i=0;i<items.length;i++){(function(k){
     var b=document.createElement('button');b.type='button';
     b.onclick=function(){box.scrollTo({left:items[k].offsetLeft-box.offsetLeft,behavior:'smooth'})};
